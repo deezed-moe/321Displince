@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#642b16">
+  <title>Operasi Pengawas — SMSTJ</title>
+  <link rel="icon" href="logo-smstj.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img class="school-logo" src="logo-smstj.png" alt="Logo SMSTJ">
+      <div class="brand">
+        <p>REKOD SAHSIAH · SMSTJ</p>
+        <h1>OPERASI PENGAWAS</h1>
+      </div>
+      <button class="header-tag" id="export-pdf" type="button">EKSPORT DATA ↓</button>
+    </div>
+    <div class="header-rule"><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <main class="page-shell">
+    <p class="intro">Catat kesalahan, kenakan mata demerit dan semak rekod disiplin dalam satu tempat.</p>
+    <section class="panel main-panel" aria-labelledby="page-title">
+      <div class="overview">
+        <div>
+          <p class="eyebrow">01 / REKOD DISIPLIN</p>
+          <h2 id="page-title">DISIPLIN MURID</h2>
+          <p class="subheading">Rekod yang jelas untuk tindakan yang lebih teratur.</p>
+        </div>
+        <div class="case-total"><span>JUMLAH KES</span><strong id="total-cases">0 rekod</strong></div>
+      </div>
+
+      <div class="category-guide" aria-label="Kategori kesalahan dan mata demerit">
+        <article><span>KATEGORI 01</span><h3>KESALAHAN RINGAN <b>(−3)</b></h3><p>Potongan 3 mata setiap kes.</p></article>
+        <article><span>KATEGORI 02</span><h3>KESALAHAN SERDAHANA <b>(−10)</b></h3><p>Potongan 10 mata setiap kes.</p></article>
+        <article><span>KATEGORI 03</span><h3>KESALAHAN BERAT <b>(−30)</b></h3><p>Potongan 30 mata setiap kes.</p></article>
+      </div>
+
+      <section class="entry-section" aria-labelledby="entry-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / CATAT KESALAHAN</p><h2 id="entry-heading">Rekod demerit baharu</h2></div>
+          <p>Pilih kategori; mata akan dikira secara automatik.</p>
+        </div>
+        <div class="entry-layout">
+          <form id="demerit-form" autocomplete="off">
+            <div class="subsection-heading"><h3>BUTIRAN KEJADIAN</h3><span>BORANG REKOD</span></div>
+            <div class="field-grid">
+              <label class="field"><span>NAMA MURID</span><input id="student-name" name="student" list="student-suggestions" placeholder="Nama penuh murid" required maxlength="120" autocapitalize="characters"><datalist id="student-suggestions"></datalist></label>
+              <label class="field"><span>KELAS</span><input id="student-class" name="class" placeholder="Diisi selepas pilih nama" readonly></label>
+              <label class="field"><span>DIREKOD OLEH</span><input id="recorder-name" name="recorder" list="prefect-suggestions" placeholder="Pilih nama pengawas" required maxlength="120" autocapitalize="characters"><datalist id="prefect-suggestions"></datalist></label>
+              <label class="field"><span>TARIKH KEJADIAN</span><input id="incident-date" name="date" type="date" required></label>
+              <label class="field"><span>KATEGORI KESALAHAN</span><select id="category" name="category" required><option value="">Pilih kategori kesalahan</option><option value="ringan">KESALAHAN RINGAN (−3)</option><option value="sederhana">KESALAHAN SERDAHANA (−10)</option><option value="berat">KESALAHAN BERAT (−30)</option></select></label>
+              <label class="field full"><span>BUTIRAN KEJADIAN</span><textarea id="incident" name="incident" placeholder="Terangkan kejadian dengan ringkas dan jelas..." rows="4" required maxlength="1000"></textarea></label>
+            </div>
+            <div class="form-footer"><div class="deduction"><span>MATA DEMERIT</span><strong id="deduction-value">—</strong></div><button class="button primary" type="submit"><span aria-hidden="true">＋</span> SIMPAN REKOD</button></div>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+          <aside class="summary" aria-labelledby="summary-heading">
+            <div class="subsection-heading"><h3 id="summary-heading">RINGKASAN</h3></div>
+            <p class="summary-label">JUMLAH MATA DEMERIT</p>
+            <strong class="summary-score" id="total-points">0</strong>
+            <p class="summary-note">mata terkumpul daripada semua rekod</p>
+            <dl class="summary-list">
+              <div><dt>JUMLAH KES</dt><dd id="count-all">0</dd></div>
+              <div><dt>KESALAHAN RINGAN</dt><dd id="count-ringan">0</dd></div>
+              <div><dt>KESALAHAN SERDAHANA</dt><dd id="count-sederhana">0</dd></div>
+              <div><dt>KESALAHAN BERAT</dt><dd id="count-berat">0</dd></div>
+            </dl>
+            <p class="summary-footnote">Setiap rekod disimpan bersama kategori, tarikh dan butiran kejadian untuk rujukan.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-heading">
+        <div class="section-heading history-heading">
+          <div><p class="eyebrow">03 / SEJARAH REKOD</p><h2 id="history-heading">Senarai demerit</h2></div>
+          <label class="filter"><span>TAPIS KATEGORI</span><select id="category-filter"><option value="all">Semua kategori</option><option value="ringan">Kesalahan ringan</option><option value="sederhana">Kesalahan serdahana</option><option value="berat">Kesalahan berat</option></select></label>
+        </div>
+        <div class="history-tools"><label class="search"><span class="visually-hidden">Cari nama atau butiran kejadian</span><input id="search-records" type="search" placeholder="Cari nama murid atau butiran..."></label><span id="visible-count">0 rekod</span></div>
+        <div id="record-list" class="record-list" aria-live="polite"></div>
+      </section>
+      <p class="storage-note"><span aria-hidden="true">ⓘ</span> <span id="sync-status">Menyambung ke Google Sheets…</span></p>
+    </section>
+    <footer>OPERASI PENGAWAS · REKOD DEMERIT MURID</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
